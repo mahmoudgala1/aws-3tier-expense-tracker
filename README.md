@@ -280,7 +280,100 @@ curl -i http://localhost:8080/api/expenses
 
 `/api/health` returns `200` with `ok`, which also confirms the API can query the database. If it fails, check the logs with `sudo journalctl -u go-app -n 50`.
 
-## Step 5: Test web server
+## Step 5: App tier (AMI, load balancer and Auto Scaling)
+
+The tested app server is turned into an image, and an Auto Scaling group launches identical copies of it behind an internal load balancer.
+
+```
+Web tier -> Internal LB :80 -> Target group :8080 -> App instances (Auto Scaling group)
+```
+
+### 1. AMI
+
+The AMI is created from `expense-app-test-server`, after the service was tested in step 4. It already contains the built app, the settings file and the enabled service, so new instances start serving without any extra setup.
+
+| Setting | Value |
+|---|---|
+| Source instance | `expense-app-test-server` |
+| AMI name | `expense-app-app-ami` |
+
+
+### 2. Launch template
+
+| Setting | Value |
+|---|---|
+| Name | `expense-app-app-lt` |
+| AMI | `expense-app-app-ami` |
+| Instance type | `t3.micro` |
+| Security group | App security group |
+| IAM instance profile | `LabInstanceProfile` |
+| User data | None needed |
+
+
+### 3. Target group
+
+| Setting | Value |
+|---|---|
+| Name | `expense-app-app-tg` |
+| Target type | Instances |
+| Protocol and port | HTTP **8080** |
+| VPC | `expense-app-vpc` |
+| Health check path | `/api/health` |
+
+The health check calls the API, which also tests the database connection. Targets are registered automatically by the Auto Scaling group.
+
+<p align="center">
+  <img src="docs/images/app/targergroup.png" alt="The app target group and its health check settings" width="800">
+</p>
+<p align="center"><em>Figure 17: The target group</em></p>
+
+### 4. Internal load balancer
+
+| Setting | Value |
+|---|---|
+| Name | `expense-app-internal-lb` |
+| Type | Application Load Balancer |
+| Scheme | Internal |
+| VPC | `expense-app-vpc` |
+| Subnets | `expense-app-app-1` and `expense-app-app-2` |
+| Security group | Internal load balancer security group |
+| Listener | HTTP **80** forwarding to `expense-app-app-tg` |
+
+The web tier sends its `/api` requests to this load balancer's DNS name.
+
+<p align="center">
+  <img src="docs/images/app/loadbalancer.png" alt="The internal load balancer and its listener" width="800">
+</p>
+<p align="center"><em>Figure 18: The internal load balancer</em></p>
+
+### 5. Auto Scaling group
+
+| Setting | Value |
+|---|---|
+| Name | `expense-app-app-asg` |
+| Launch template | `expense-app-app-lt` |
+| VPC and subnets | `expense-app-vpc`, `expense-app-app-1` and `expense-app-app-2` |
+| Load balancing | Attach to `expense-app-app-tg` |
+| Health checks | Turn on Elastic Load Balancing health checks |
+| Desired, minimum, maximum capacity | 2, 2, 3 |
+
+Instances are spread over both Availability Zones, and an unhealthy instance is replaced automatically.
+
+<p align="center">
+  <img src="docs/images/app/autoscaling.png" alt="The app Auto Scaling group with two healthy instances" width="800">
+</p>
+<p align="center"><em>Figure 19: The Auto Scaling group</em></p>
+
+### Check
+
+Both targets in `expense-app-app-tg` should show **Healthy**.
+
+<p align="center">
+  <img src="docs/images/app/healthy.png" alt="Both app targets healthy" width="800">
+</p>
+<p align="center"><em>Figure 20: Healthy targets</em></p>
+
+## Step 6: Test web server
 
 A single EC2 instance in the web tier is used to check that the frontend builds, Nginx proxies to it, and both run as services.
 
