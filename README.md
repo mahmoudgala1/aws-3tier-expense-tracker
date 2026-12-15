@@ -108,3 +108,174 @@ The resource map shows how the subnets, route tables and gateways connect.
   <img src="docs/images/network/whole-vpc.png" alt="VPC resource map showing subnets, route tables and gateways" width="800">
 </p>
 <p align="center"><em>Figure 8: The complete VPC</em></p>
+
+## Step 3: Database (Aurora MySQL)
+
+The data tier is an Amazon Aurora MySQL cluster with one writer and one reader, placed in the private database subnets.
+
+### DB subnet group
+
+A DB subnet group tells Aurora which subnets it may use. It contains the two database subnets, one in each Availability Zone.
+
+| Setting | Value |
+|---|---|
+| Name | `expense-app-db-subnet-group` |
+| VPC | `expense-app-vpc` |
+| Subnets | `expense-app-db-1` (us-east-1a), `expense-app-db-2` (us-east-1b) |
+
+<p align="center">
+  <img src="docs/images/database/databasesubnetgroup.png" alt="DB subnet group with the two database subnets" width="800">
+</p>
+<p align="center"><em>Figure 9: The DB subnet group</em></p>
+
+### Aurora cluster
+
+| Setting | Value |
+|---|---|
+| Engine | Aurora (MySQL compatible) |
+| Instances | 1 writer and 1 reader, in different Availability Zones |
+| Instance class | `db.t3.medium` |
+| Master username | `admin` |
+| Master password | Self managed |
+| VPC and subnet group | `expense-app-vpc` and `expense-app-db-subnet-group` |
+| Public access | No |
+| Security group | Database security group (TCP 3306 from the app tier only) |
+
+The writer handles reads and writes. The reader serves read-only queries and takes over if the writer fails.
+
+<p align="center">
+  <img src="docs/images/database/databasecluster.png" alt="Aurora cluster with its writer and reader instances" width="800">
+</p>
+<p align="center"><em>Figure 10: The Aurora cluster</em></p>
+
+### Endpoints
+
+| Endpoint | Used for |
+|---|---|
+| Cluster (writer) endpoint | The application connects here. It always points to the current writer |
+| Reader endpoint | Read-only connections. Not used by the app yet |
+
+## Step 4: Test app server
+
+Before automating anything, a single EC2 instance in the app tier is used to check that the code builds, the database is reachable and the API runs as a service.
+
+### Instance
+
+| Setting | Value |
+|---|---|
+| Name | `expense-app-test-server` |
+| AMI | Amazon Linux 2023 |
+| Instance type | `t3.micro` |
+| VPC | `expense-app-vpc` |
+| Subnet | `expense-app-app-1` (private) |
+| Auto-assign public IP | Disabled |
+| Security group | App security group |
+| IAM instance profile | `LabInstanceProfile` (S3 read access) |
+
+The instance is private, so connect to it with Session Manager. It reaches S3 and the internet through the NAT gateway.
+
+### 1. Copy the code from S3
+
+```bash
+aws s3 cp s3://expense-app-code/expense-tracker/backend/ /home/ec2-user/backend --recursive
+aws s3 cp s3://expense-app-code/expense-tracker/database/ /home/ec2-user/database --recursive
+```
+
+### 2. Install the MySQL client and Go
+
+```bash
+sudo dnf install -y mariadb105 golang
+go version
+```
+
+### 3. Test the database connection
+
+Use the **cluster (writer) endpoint**.
+
+```bash
+mysql -h <CLUSTER_ENDPOINT> -P 3306 -u admin -p -e "SELECT VERSION();"
+```
+
+A version number means the app tier can reach Aurora. A timeout usually means the database security group does not allow port 3306 from the app security group.
+
+<p align="center">
+  <img src="docs/images/app/testdb.png" alt="MySQL client connecting to the Aurora cluster and returning the version" width="800">
+</p>
+<p align="center"><em>Figure 12: Testing the database connection</em></p>
+
+### 4. Apply the schema
+
+Run this once.
+
+```bash
+mysql -h <CLUSTER_ENDPOINT> -P 3306 -u admin -p < /home/ec2-user/database/schema.sql
+mysql -h <CLUSTER_ENDPOINT> -u admin -p -e "USE expenses_db; SHOW TABLES;"
+```
+
+The `expenses` table should be listed.
+
+<p align="center">
+  <img src="docs/images/app/schema.png" alt="Schema applied and the expenses table listed" width="800">
+</p>
+<p align="center"><em>Figure 13: Applying the schema</em></p>
+
+### 5. Build the app
+
+```bash
+cd /home/ec2-user/backend
+go mod tidy
+mkdir -p /home/ec2-user/app
+go build -o /home/ec2-user/app/app .
+```
+
+### 6. Create the service
+
+Settings file:
+
+```bash
+cat > /home/ec2-user/app/.env << 'EOF'
+DB_HOST=<CLUSTER_ENDPOINT>:3306
+DB_USER=admin
+DB_PASSWORD=<DB_PASSWORD>
+DB_NAME=expenses_db
+ADDR=:8080
+EOF
+chmod 600 /home/ec2-user/app/.env
+```
+
+Systemd service:
+
+```bash
+sudo tee /etc/systemd/system/go-app.service > /dev/null << 'EOF'
+[Unit]
+Description=Go Expense API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ec2-user
+WorkingDirectory=/home/ec2-user/app
+EnvironmentFile=/home/ec2-user/app/.env
+ExecStart=/home/ec2-user/app/app
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
+EOF
+
+sudo chown -R ec2-user:ec2-user /home/ec2-user/app
+sudo systemctl daemon-reload
+sudo systemctl enable --now go-app
+```
+
+### 7. Test the service
+
+```bash
+sudo systemctl status go-app
+curl -i http://localhost:8080/api/health
+curl -i http://localhost:8080/api/expenses
+```
+
+`/api/health` returns `200` with `ok`, which also confirms the API can query the database. If it fails, check the logs with `sudo journalctl -u go-app -n 50`.
