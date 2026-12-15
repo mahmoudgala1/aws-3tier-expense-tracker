@@ -4,7 +4,7 @@ A web app for recording and reviewing personal expenses. Add what you spend, fin
 
 <h2>🎥 Project Demo</h2>
 
-<video src="https://github.com/user-attachments/assets/83f19dad-a253-4ce0-8c49-7a75c3fdd5aa"
+<video src="https://github.com/user-attachments/assets/3616f74b-899d-4559-a663-fd0cdb5fbf89"
        width="100%"
        controls
        autoplay="false">
