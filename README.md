@@ -473,3 +473,174 @@ curl -i http://localhost/api/health
   <img src="docs/images/web/website.png" alt="Both services running and the requests returning 200" width="800">
 </p>
 <p align="center"><em>Figure 16: The web services running and responding</em></p>
+
+## Step 7: Web tier (AMI, load balancer and Auto Scaling)
+
+The tested web server is turned into an image, and an Auto Scaling group launches identical copies of it behind an internet-facing load balancer. This is the only entry point for users.
+
+```
+Internet -> External LB :80 -> Target group :80 -> Web instances (Auto Scaling group) -> Internal LB
+```
+
+### 1. AMI
+
+The AMI is created from `expense-app-test-web-server`, after Nginx and Next.js were tested in step 8. It already contains the built frontend, the Nginx configuration and both enabled services, so new instances start serving without any extra setup.
+
+| Setting | Value |
+|---|---|
+| Source instance | `expense-app-test-web-server` |
+| AMI name | `expense-app-web-ami` |
+
+
+### 2. Launch template
+
+| Setting | Value |
+|---|---|
+| Name | `expense-app-web-lt` |
+| AMI | `expense-app-web-ami` |
+| Instance type | `t3.micro` |
+| Security group | Web security group |
+| IAM instance profile | `LabInstanceProfile` |
+| User data | None needed |
+
+### 3. Target group
+
+| Setting | Value |
+|---|---|
+| Name | `expense-app-web-tg` |
+| Target type | Instances |
+| Protocol and port | HTTP **80** (Nginx) |
+| VPC | `expense-app-vpc` |
+| Health check path | `/` |
+| Success codes | 200 |
+
+Targets are registered automatically by the Auto Scaling group.
+
+<p align="center">
+  <img src="docs/images/app/targergroup.png" alt="The web target group and its health check settings" width="800">
+</p>
+<p align="center"><em>Figure 23: The target group</em></p>
+
+### 4. External load balancer
+
+| Setting | Value |
+|---|---|
+| Name | `expense-app-external-lb` |
+| Type | Application Load Balancer |
+| Scheme | Internet-facing |
+| VPC | `expense-app-vpc` |
+| Subnets | `expense-app-web-1` and `expense-app-web-2` (public) |
+| Security group | External load balancer security group (HTTP 80 from the internet) |
+| Listener | HTTP **80** forwarding to `expense-app-web-tg` |
+
+<p align="center">
+  <img src="docs/images/app/loadbalancer.png" alt="The external load balancer and its listener" width="800">
+</p>
+<p align="center"><em>Figure 24: The external load balancer</em></p>
+
+### 5. Auto Scaling group
+
+| Setting | Value |
+|---|---|
+| Name | `expense-app-web-asg` |
+| Launch template | `expense-app-web-lt` |
+| VPC and subnets | `expense-app-vpc`, `expense-app-web-1` and `expense-app-web-2` |
+| Load balancing | Attach to `expense-app-web-tg` |
+| Health checks | Turn on Elastic Load Balancing health checks |
+| Desired, minimum, maximum capacity | 2, 2, 3 |
+
+Instances are spread over both Availability Zones, and an unhealthy instance is replaced automatically.
+
+<p align="center">
+  <img src="docs/images/app/autoscaling.png" alt="The web Auto Scaling group with two healthy instances" width="800">
+</p>
+<p align="center"><em>Figure 25: The Auto Scaling group</em></p>
+
+### Check
+
+Both targets in `expense-app-web-tg` should show **Healthy**.
+
+<p align="center">
+  <img src="docs/images/26-web-targets-healthy.png" alt="Both web targets healthy" width="800">
+</p>
+<p align="center"><em>Figure 26: Healthy targets</em></p>
+
+Then open the external load balancer's DNS name in a browser. The app loads and its data comes from the database through every tier.
+
+<p align="center">
+  <img src="docs/images/web/healthy.png" alt="The expense tracker open in a browser through the load balancer" width="800">
+</p>
+<p align="center"><em>Figure 27: The app through the load balancer</em></p>
+
+## Step 8: Notifications (SNS)
+
+Amazon SNS sends an email whenever an Auto Scaling group launches, terminates or fails to start an instance, so scaling activity and problems are noticed right away.
+
+```
+Auto Scaling group -> SNS topic -> Email (Gmail)
+```
+
+### SNS topics
+
+One topic per Auto Scaling group, each with an email subscription.
+
+| Topic | Auto Scaling group | Protocol | Endpoint |
+|---|---|---|---|
+| `expense-app-web-notifications` | `expense-app-web-asg` | Email | Gmail address |
+| `expense-app-app-notifications` | `expense-app-app-asg` | Email | Gmail address |
+
+A subscription starts as **Pending confirmation**. Open the confirmation email from AWS and click **Confirm subscription**. After that its status changes to **Confirmed**.
+
+<p align="center">
+  <img src="docs/images/sns/topics.png" alt="The two SNS topics with confirmed email subscriptions" width="800">
+</p>
+<p align="center"><em>Figure 29: The SNS topics</em></p>
+
+### Auto Scaling notifications
+
+Each Auto Scaling group sends these events to its topic.
+
+| Event | Meaning |
+|---|---|
+| Launch | An instance was started |
+| Terminate | An instance was stopped |
+| Fail to launch | An instance could not be started |
+| Fail to terminate | An instance could not be stopped |
+
+### Email received
+
+When an instance is launched or terminated, a message arrives in Gmail with the group name, the instance ID and the reason for the change.
+
+<p align="center">
+  <img src="docs/images/sns/gmail.png" alt="A notification email from the Auto Scaling group received in Gmail" width="800">
+</p>
+<p align="center"><em>Figure 31: A notification in Gmail</em></p>
+
+## Final result
+
+The application is running across both tiers and both Availability Zones, and users reach it through the external load balancer.
+
+### Running instances
+
+Four instances serve the application, two per tier, one in each Availability Zone.
+
+| Tier | Auto Scaling group | Instances | Availability Zones |
+|---|---|---|---|
+| Web | `expense-app-web-asg` | 2 | us-east-1a, us-east-1b |
+| App | `expense-app-app-asg` | 2 | us-east-1a, us-east-1b |
+
+The two test servers were only used to build the images, so they are stopped or terminated.
+
+<p align="center">
+  <img src="docs/images/finalresult/allinstances.png" alt="Four EC2 instances in the running state, two web and two app" width="800">
+</p>
+<p align="center"><em>Figure 29: The four running instances</em></p>
+
+### External load balancer
+
+The external load balancer is active and reachable from the internet. Opening its DNS name in a browser loads the app, and the data comes from Aurora through the web, internal load balancer and app tiers.
+
+<p align="center">
+  <img src="docs/images/finalresult/website.png" alt="The expense tracker opened in a browser through the external load balancer DNS name" width="800">
+</p>
+<p align="center"><em>Figure 30: The app through the external load balancer</em></p>
