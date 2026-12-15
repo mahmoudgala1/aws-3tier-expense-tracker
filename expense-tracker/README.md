@@ -2,14 +2,6 @@
 
 A web app for recording and reviewing personal expenses. Add what you spend, find past entries, and see where your money goes.
 
-<h2>🎥 Project Demo</h2>
-
-<video src="https://github.com/user-attachments/assets/3616f74b-899d-4559-a663-fd0cdb5fbf89"
-       width="100%"
-       controls
-       autoplay="false">
-</video>
-
 ## What the app does
 
 ### Add an expense
