@@ -1,3 +1,5 @@
+![Architecture diagram](docs/architecture-animated.gif)
+
 ## Step 1: S3 Buckets
 
 Two S3 buckets are created first. One holds the application code, and the other will collect the network logs.
