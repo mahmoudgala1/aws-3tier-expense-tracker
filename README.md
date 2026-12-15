@@ -561,7 +561,7 @@ Instances are spread over both Availability Zones, and an unhealthy instance is 
 Both targets in `expense-app-web-tg` should show **Healthy**.
 
 <p align="center">
-  <img src="docs/images/26-web-targets-healthy.png" alt="Both web targets healthy" width="800">
+  <img src="docs/images/web/healthy.png" alt="Both web targets healthy" width="800">
 </p>
 <p align="center"><em>Figure 26: Healthy targets</em></p>
 
