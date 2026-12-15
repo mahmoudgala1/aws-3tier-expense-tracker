@@ -279,3 +279,104 @@ curl -i http://localhost:8080/api/expenses
 ```
 
 `/api/health` returns `200` with `ok`, which also confirms the API can query the database. If it fails, check the logs with `sudo journalctl -u go-app -n 50`.
+
+## Step 5: Test web server
+
+A single EC2 instance in the web tier is used to check that the frontend builds, Nginx proxies to it, and both run as services.
+
+### Instance
+
+| Setting | Value |
+|---|---|
+| Name | `expense-app-test-web-server` |
+| AMI | Amazon Linux 2023 |
+| Instance type | `t3.micro` |
+| VPC | `expense-app-vpc` |
+| Subnet | `expense-app-web-1` (public) |
+| Security group | Web security group |
+| IAM instance profile | `LabInstanceProfile` (S3 read access) |
+
+Connect with Session Manager. If `npm run build` is killed, the instance ran out of memory, so use `t3.small`.
+
+### 1. Copy the frontend and Nginx files from S3
+
+```bash
+aws s3 cp s3://expense-app-code/expense-tracker/frontend/ /home/ec2-user/frontend --recursive \
+  --exclude "node_modules/*" --exclude ".next/*"
+aws s3 cp s3://expense-app-code/expense-tracker/nginx/ /home/ec2-user/nginx --recursive
+```
+
+### 2. Install Nginx and Node.js
+
+```bash
+sudo dnf install -y nginx nodejs22
+node -v
+nginx -v
+```
+
+### 3. Build the app
+
+`API_URL` is read at build time, so set it before building. Use the **internal load balancer** address.
+
+```bash
+cd /home/ec2-user/frontend
+echo "API_URL=http://<INTERNAL_LB_DNS>" > .env
+npm install
+npm run build
+```
+
+### 4. Create the services
+
+Next.js service:
+
+```bash
+sudo tee /etc/systemd/system/next-app.service > /dev/null << EOF
+[Unit]
+Description=Next.js Frontend
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=ec2-user
+WorkingDirectory=/home/ec2-user/frontend
+ExecStart=$(command -v npm) start
+Environment=NODE_ENV=production
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
+EOF
+```
+
+Nginx configuration and start:
+
+```bash
+sudo cp /home/ec2-user/nginx/nginx.conf /etc/nginx/nginx.conf
+sudo nginx -t
+
+sudo systemctl daemon-reload
+sudo systemctl enable --now next-app nginx
+```
+
+Both services start automatically when the server boots.
+
+### 5. Test the services
+
+```bash
+sudo systemctl status next-app nginx
+curl -I http://localhost:3000/
+curl -I http://localhost/
+curl -i http://localhost/api/health
+```
+
+| Request | Expected | If it fails |
+|---|---|---|
+| `localhost:3000` | `200 OK` | Next.js is not running. Check `sudo journalctl -u next-app -n 50` |
+| `localhost/` | `200 OK` | Nginx cannot reach Next.js (`502`), or the config is wrong |
+| `localhost/api/health` | `200` with `ok` | The internal load balancer or the app tier is unreachable (`504`) |
+
+<p align="center">
+  <img src="docs/images/web/website.png" alt="Both services running and the requests returning 200" width="800">
+</p>
+<p align="center"><em>Figure 16: The web services running and responding</em></p>
