@@ -1,0 +1,254 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1700 1130" width="1700" height="1130" font-family="Arial, Helvetica, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+  <path d="M0 0L10 5L0 10z" fill="#232F3E"/></marker>
+<symbol id="ec2" viewBox="0 0 56 56">
+  <rect width="56" height="56" rx="6" fill="#ED7100"/>
+  <rect x="17" y="17" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.5"/>
+  <rect x="23" y="23" width="10" height="10" fill="#fff"/>
+  <path d="M22 10v7M28 10v7M34 10v7M22 39v7M28 39v7M34 39v7M10 22h7M10 28h7M10 34h7M39 22h7M39 28h7M39 34h7" stroke="#fff" stroke-width="2" fill="none"/>
+</symbol>
+<symbol id="elb" viewBox="0 0 56 56">
+  <rect width="56" height="56" rx="6" fill="#8C4FFF"/>
+  <g fill="none" stroke="#fff" stroke-width="2.5">
+    <circle cx="28" cy="16" r="5.5"/><circle cx="16" cy="40" r="5.5"/><circle cx="40" cy="40" r="5.5"/>
+    <path d="M25 21L18.5 34.5M31 21L37.5 34.5"/></g>
+</symbol>
+<symbol id="igw" viewBox="0 0 56 56">
+  <rect width="56" height="56" rx="6" fill="#8C4FFF"/>
+  <g fill="none" stroke="#fff" stroke-width="2.5">
+    <circle cx="28" cy="28" r="15"/><ellipse cx="28" cy="28" rx="7" ry="15"/><path d="M13 28h30"/></g>
+</symbol>
+<symbol id="nat" viewBox="0 0 56 56">
+  <rect width="56" height="56" rx="6" fill="#8C4FFF"/>
+  <g fill="none" stroke="#fff" stroke-width="2.5">
+    <rect x="12" y="14" width="32" height="28"/>
+    <path d="M19 24h18m-5-5l5 5-5 5M37 34H19m5-5l-5 5 5 5"/></g>
+</symbol>
+<symbol id="db" viewBox="0 0 56 56">
+  <rect width="56" height="56" rx="6" fill="#C925D1"/>
+  <g fill="none" stroke="#fff" stroke-width="2.5">
+    <ellipse cx="28" cy="15" rx="13" ry="5"/>
+    <path d="M15 15v26c0 3 6 5 13 5s13-2 13-5V15M15 28c0 3 6 5 13 5s13-2 13-5"/></g>
+</symbol>
+<symbol id="s3" viewBox="0 0 56 56">
+  <rect width="56" height="56" rx="6" fill="#7AA116"/>
+  <g fill="none" stroke="#fff" stroke-width="2.5">
+    <ellipse cx="28" cy="15" rx="14" ry="5"/>
+    <path d="M14 15l4 26c0 2 5 4 10 4s10-2 10-4l4-26"/></g>
+</symbol>
+<symbol id="sns" viewBox="0 0 56 56">
+  <rect width="56" height="56" rx="6" fill="#E7157B"/>
+  <g fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round">
+    <path d="M28 11c-6 0-10 4-10 10v8l-4 5h28l-4-5v-8c0-6-4-10-10-10z"/><path d="M24 42a4 4 0 008 0"/></g>
+</symbol>
+<symbol id="mail" viewBox="0 0 56 56">
+  <rect width="56" height="56" rx="6" fill="#232F3E"/>
+  <g fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round">
+    <rect x="11" y="16" width="34" height="24"/><path d="M11 18l17 13 17-13"/></g>
+</symbol>
+<symbol id="ssm" viewBox="0 0 56 56">
+  <rect width="56" height="56" rx="6" fill="#E7157B"/>
+  <g fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round">
+    <rect x="10" y="13" width="36" height="30"/><path d="M18 23l7 6-7 6M29 36h10"/></g>
+</symbol>
+<symbol id="users" viewBox="0 0 56 56">
+  <rect width="56" height="56" rx="28" fill="#232F3E"/>
+  <g fill="none" stroke="#fff" stroke-width="2.5"><circle cx="28" cy="21" r="7"/><path d="M14 44c0-8 6-12 14-12s14 4 14 12"/></g>
+</symbol>
+</defs>
+<rect width="1700" height="1130" fill="#fff"/>
+<text x="20" y="30" font-size="20" font-weight="bold" text-anchor="start" fill="#232F3E">Expense Tracker · AWS architecture</text>
+<text x="20" y="50" font-size="12" font-weight="normal" text-anchor="start" fill="#5F6B7A">Three-tier web app · 2 Availability Zones · Auto Scaling · Aurora MySQL · SNS notifications · SSM Session Manager access</text>
+<g transform="translate(0,50)">
+<rect x="170" y="20" width="1410" height="970" rx="6" fill="none" stroke="#232F3E" stroke-width="2"/>
+<text x="182" y="44" font-size="14" font-weight="bold" text-anchor="start" fill="#232F3E">AWS Cloud</text>
+<rect x="190" y="60" width="1370" height="900" rx="6" fill="none" stroke="#00A4A6" stroke-width="1.5" stroke-dasharray="8 5"/>
+<text x="202" y="82" font-size="13" font-weight="bold" text-anchor="start" fill="#00807F">Region · us-east-1</text>
+<rect x="210" y="100" width="1010" height="820" rx="6" fill="none" stroke="#8C4FFF" stroke-width="2"/>
+<text x="222" y="120" font-size="13" font-weight="bold" text-anchor="start" fill="#6B2FD9">VPC · expense-app-vpc</text>
+<rect x="240" y="130" width="470" height="775" rx="6" fill="none" stroke="#879196" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="250" y="148" font-size="12" font-weight="normal" text-anchor="start" fill="#5F6B7A">Availability Zone us-east-1a</text>
+<rect x="260" y="235" width="430" height="180" rx="6" fill="#F2F8EE" stroke="#7AA116" stroke-width="1.5"/>
+<text x="680" y="252" font-size="12" font-weight="bold" text-anchor="end" fill="#4F6B0C">Public subnet · expense-app-web-1</text>
+<rect x="275" y="262" width="240" height="130" rx="6" fill="none" stroke="#ED7100" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="285" y="278" font-size="10" font-weight="normal" text-anchor="start" fill="#C45500">expense-app-web-asg · 2 to 3 × t3.micro</text>
+<use href="#ec2" x="367.0" y="288.0" width="56" height="56"/>
+<text x="395" y="362" font-size="12" font-weight="bold" text-anchor="middle" fill="#232F3E">Web instance</text>
+<text x="395" y="378" font-size="11" font-weight="normal" text-anchor="middle" fill="#232F3E">Nginx :80 · Next.js :3000</text>
+<use href="#nat" x="582.0" y="288.0" width="56" height="56"/>
+<text x="610" y="362" font-size="12" font-weight="bold" text-anchor="middle" fill="#232F3E">NAT gateway</text>
+<text x="610" y="378" font-size="10" font-weight="normal" text-anchor="middle" fill="#5F6B7A">private subnet egress</text>
+<text x="270" y="407" font-size="10" font-weight="normal" text-anchor="start" fill="#4F6B0C">SG web: TCP 80 from external-lb · RT web-rt: 0.0.0.0/0 to IGW</text>
+<rect x="260" y="507" width="430" height="180" rx="6" fill="#EAF4FB" stroke="#147EBA" stroke-width="1.5"/>
+<text x="680" y="524" font-size="12" font-weight="bold" text-anchor="end" fill="#0B5C8A">Private subnet · expense-app-app-1</text>
+<rect x="275" y="534" width="240" height="130" rx="6" fill="none" stroke="#ED7100" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="285" y="550" font-size="10" font-weight="normal" text-anchor="start" fill="#C45500">expense-app-app-asg · 2 to 3 × t3.micro</text>
+<use href="#ec2" x="367.0" y="560.0" width="56" height="56"/>
+<text x="395" y="634" font-size="12" font-weight="bold" text-anchor="middle" fill="#232F3E">App instance</text>
+<text x="395" y="650" font-size="11" font-weight="normal" text-anchor="middle" fill="#232F3E">Go API :8080 · systemd</text>
+<text x="610" y="585" font-size="10" font-weight="normal" text-anchor="middle" fill="#5F6B7A">Amazon Linux</text>
+<text x="610" y="598" font-size="10" font-weight="normal" text-anchor="middle" fill="#5F6B7A">2023 · SSM agent</text>
+<text x="270" y="679" font-size="10" font-weight="normal" text-anchor="start" fill="#0B5C8A">SG app: TCP 8080 from internal-lb · RT app-rt: 0.0.0.0/0 to NAT</text>
+<rect x="260" y="712" width="430" height="175" rx="6" fill="#EAF4FB" stroke="#147EBA" stroke-width="1.5"/>
+<text x="680" y="729" font-size="12" font-weight="bold" text-anchor="end" fill="#0B5C8A">Private subnet · expense-app-db-1</text>
+<use href="#db" x="367.0" y="760.0" width="56" height="56"/>
+<text x="395" y="834" font-size="12" font-weight="bold" text-anchor="middle" fill="#232F3E">Aurora writer</text>
+<text x="395" y="850" font-size="11" font-weight="normal" text-anchor="middle" fill="#232F3E">db.t3.medium</text>
+<text x="270" y="880" font-size="10" font-weight="normal" text-anchor="start" fill="#0B5C8A">SG db: TCP 3306 from app · RT db-rt: local only</text>
+<rect x="740" y="130" width="470" height="775" rx="6" fill="none" stroke="#879196" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="750" y="148" font-size="12" font-weight="normal" text-anchor="start" fill="#5F6B7A">Availability Zone us-east-1b</text>
+<rect x="760" y="235" width="430" height="180" rx="6" fill="#F2F8EE" stroke="#7AA116" stroke-width="1.5"/>
+<text x="1180" y="252" font-size="12" font-weight="bold" text-anchor="end" fill="#4F6B0C">Public subnet · expense-app-web-2</text>
+<rect x="775" y="262" width="240" height="130" rx="6" fill="none" stroke="#ED7100" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="785" y="278" font-size="10" font-weight="normal" text-anchor="start" fill="#C45500">expense-app-web-asg · 2 to 3 × t3.micro</text>
+<use href="#ec2" x="867.0" y="288.0" width="56" height="56"/>
+<text x="895" y="362" font-size="12" font-weight="bold" text-anchor="middle" fill="#232F3E">Web instance</text>
+<text x="895" y="378" font-size="11" font-weight="normal" text-anchor="middle" fill="#232F3E">Nginx :80 · Next.js :3000</text>
+<use href="#nat" x="1082.0" y="288.0" width="56" height="56"/>
+<text x="1110" y="362" font-size="12" font-weight="bold" text-anchor="middle" fill="#232F3E">NAT gateway</text>
+<text x="1110" y="378" font-size="10" font-weight="normal" text-anchor="middle" fill="#5F6B7A">private subnet egress</text>
+<text x="770" y="407" font-size="10" font-weight="normal" text-anchor="start" fill="#4F6B0C">SG web: TCP 80 from external-lb · RT web-rt: 0.0.0.0/0 to IGW</text>
+<rect x="760" y="507" width="430" height="180" rx="6" fill="#EAF4FB" stroke="#147EBA" stroke-width="1.5"/>
+<text x="1180" y="524" font-size="12" font-weight="bold" text-anchor="end" fill="#0B5C8A">Private subnet · expense-app-app-2</text>
+<rect x="775" y="534" width="240" height="130" rx="6" fill="none" stroke="#ED7100" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="785" y="550" font-size="10" font-weight="normal" text-anchor="start" fill="#C45500">expense-app-app-asg · 2 to 3 × t3.micro</text>
+<use href="#ec2" x="867.0" y="560.0" width="56" height="56"/>
+<text x="895" y="634" font-size="12" font-weight="bold" text-anchor="middle" fill="#232F3E">App instance</text>
+<text x="895" y="650" font-size="11" font-weight="normal" text-anchor="middle" fill="#232F3E">Go API :8080 · systemd</text>
+<text x="1110" y="585" font-size="10" font-weight="normal" text-anchor="middle" fill="#5F6B7A">Amazon Linux</text>
+<text x="1110" y="598" font-size="10" font-weight="normal" text-anchor="middle" fill="#5F6B7A">2023 · SSM agent</text>
+<text x="770" y="679" font-size="10" font-weight="normal" text-anchor="start" fill="#0B5C8A">SG app: TCP 8080 from internal-lb · RT app-rt: 0.0.0.0/0 to NAT</text>
+<rect x="760" y="712" width="430" height="175" rx="6" fill="#EAF4FB" stroke="#147EBA" stroke-width="1.5"/>
+<text x="1180" y="729" font-size="12" font-weight="bold" text-anchor="end" fill="#0B5C8A">Private subnet · expense-app-db-2</text>
+<use href="#db" x="867.0" y="760.0" width="56" height="56"/>
+<text x="895" y="834" font-size="12" font-weight="bold" text-anchor="middle" fill="#232F3E">Aurora reader</text>
+<text x="895" y="850" font-size="11" font-weight="normal" text-anchor="middle" fill="#232F3E">db.t3.medium</text>
+<text x="770" y="880" font-size="10" font-weight="normal" text-anchor="start" fill="#0B5C8A">SG db: TCP 3306 from app · RT db-rt: local only</text>
+<rect x="285" y="742" width="880" height="122" rx="6" fill="none" stroke="#C925D1" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="598.8" y="845" width="252.4" height="17" fill="#fff"/>
+<text x="725" y="857" font-size="11" font-weight="bold" text-anchor="middle" fill="#9B1AA3">Aurora MySQL cluster · DB subnet group</text>
+<line x1="425" y1="788" x2="865" y2="788" stroke="#C925D1" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+<text x="645" y="780" font-size="11" font-weight="normal" text-anchor="middle" fill="#232F3E">replication</text>
+<rect x="330" y="165" width="790" height="50" rx="6" fill="#F5F0FF" stroke="#8C4FFF" stroke-width="1.5"/>
+<use href="#elb" x="641.0" y="171.0" width="38" height="38"/>
+<text x="688" y="186" font-size="12" font-weight="bold" text-anchor="start" fill="#232F3E">External Application Load Balancer · internet-facing</text>
+<text x="688" y="202" font-size="10" font-weight="normal" text-anchor="start" fill="#232F3E">expense-app-external-lb · HTTP :80 · SG external-lb: TCP 80 from 0.0.0.0/0</text>
+<rect x="330" y="435" width="790" height="50" rx="6" fill="#F5F0FF" stroke="#8C4FFF" stroke-width="1.5"/>
+<use href="#elb" x="641.0" y="441.0" width="38" height="38"/>
+<text x="688" y="456" font-size="12" font-weight="bold" text-anchor="start" fill="#232F3E">Internal Application Load Balancer · internal</text>
+<text x="688" y="472" font-size="10" font-weight="normal" text-anchor="start" fill="#232F3E">expense-app-internal-lb · HTTP :80 · SG internal-lb: TCP 80 from web</text>
+<use href="#users" x="67.0" y="162.0" width="56" height="56"/>
+<text x="95" y="236" font-size="12" font-weight="bold" text-anchor="middle" fill="#232F3E">Users</text>
+<text x="95" y="250" font-size="10" font-weight="normal" text-anchor="middle" fill="#5F6B7A">browser</text>
+<use href="#igw" x="186.0" y="166.0" width="48" height="48"/>
+<rect x="134.0" y="220" width="112.1" height="17" fill="#fff"/>
+<text x="190" y="232" font-size="11" font-weight="bold" text-anchor="middle" fill="#232F3E">Internet gateway</text>
+<line x1="125" y1="190" x2="184" y2="190" stroke="#232F3E" stroke-width="2" marker-end="url(#arr)"/>
+<line x1="236" y1="190" x2="330" y2="190" stroke="#232F3E" stroke-width="2" marker-end="url(#arr)"/>
+<text x="146" y="181" font-size="11" font-weight="normal" text-anchor="middle" fill="#232F3E">HTTP</text>
+<text x="284" y="181" font-size="11" font-weight="normal" text-anchor="middle" fill="#232F3E">HTTP :80</text>
+<line x1="395" y1="215" x2="395" y2="262" stroke="#232F3E" stroke-width="2" marker-end="url(#arr)"/>
+<line x1="395" y1="415" x2="395" y2="435" stroke="#232F3E" stroke-width="2" marker-end="url(#arr)"/>
+<line x1="395" y1="485" x2="395" y2="534" stroke="#232F3E" stroke-width="2" marker-end="url(#arr)"/>
+<line x1="895" y1="215" x2="895" y2="262" stroke="#232F3E" stroke-width="2" marker-end="url(#arr)"/>
+<line x1="895" y1="415" x2="895" y2="435" stroke="#232F3E" stroke-width="2" marker-end="url(#arr)"/>
+<line x1="895" y1="485" x2="895" y2="534" stroke="#232F3E" stroke-width="2" marker-end="url(#arr)"/>
+<text x="403" y="229" font-size="10" font-weight="normal" text-anchor="start" fill="#232F3E">HTTP :80 · target group expense-app-web-tg · health check /</text>
+<text x="408" y="428" font-size="10" font-weight="normal" text-anchor="start" fill="#232F3E">/api · proxied by Nginx · HTTP :80</text>
+<rect x="403.0" y="491" width="421.8" height="16" fill="#fff"/>
+<text x="403" y="502" font-size="10" font-weight="normal" text-anchor="start" fill="#232F3E">HTTP :8080 · target group expense-app-app-tg · health check /api/health</text>
+<line x1="375" y1="687" x2="375" y2="760" stroke="#232F3E" stroke-width="2" marker-end="url(#arr)"/>
+<polyline points="895,687 895,704 415,704 415,760" fill="none" stroke="#232F3E" stroke-width="2" marker-end="url(#arr)"/>
+<text x="600" y="698" font-size="11" font-weight="normal" text-anchor="middle" fill="#232F3E">MySQL :3306</text>
+<use href="#s3" x="1362.0" y="132.0" width="56" height="56"/>
+<text x="1390" y="206" font-size="12" font-weight="bold" text-anchor="middle" fill="#232F3E">S3 bucket</text>
+<text x="1390" y="222" font-size="11" font-weight="normal" text-anchor="middle" fill="#232F3E">expense-app-code</text>
+<text x="1390" y="237" font-size="10" font-weight="normal" text-anchor="middle" fill="#5F6B7A">source for the AMIs</text>
+<use href="#s3" x="1362.0" y="262.0" width="56" height="56"/>
+<text x="1390" y="336" font-size="12" font-weight="bold" text-anchor="middle" fill="#232F3E">S3 bucket</text>
+<text x="1390" y="352" font-size="11" font-weight="normal" text-anchor="middle" fill="#232F3E">expense-app-vpc-flow-logs</text>
+<text x="1390" y="367" font-size="10" font-weight="normal" text-anchor="middle" fill="#5F6B7A">VPC flow logs</text>
+<line x1="1222" y1="290" x2="1358" y2="290" stroke="#7AA116" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+<text x="1290" y="282" font-size="11" font-weight="normal" text-anchor="middle" fill="#232F3E">flow logs</text>
+<use href="#ssm" x="1362.0" y="392.0" width="56" height="56"/>
+<text x="1390" y="466" font-size="12" font-weight="bold" text-anchor="middle" fill="#232F3E">Systems Manager</text>
+<text x="1390" y="482" font-size="11" font-weight="normal" text-anchor="middle" fill="#232F3E">Session Manager</text>
+<text x="1390" y="497" font-size="10" font-weight="normal" text-anchor="middle" fill="#5F6B7A">shell access, no SSH</text>
+<line x1="1358" y1="420" x2="1226" y2="420" stroke="#00A4A6" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+<text x="1291" y="412" font-size="10" font-weight="normal" text-anchor="middle" fill="#232F3E">SSM agent · 443</text>
+<use href="#users" x="1622.0" y="392.0" width="56" height="56"/>
+<text x="1650" y="466" font-size="12" font-weight="bold" text-anchor="middle" fill="#232F3E">Admin</text>
+<text x="1650" y="482" font-size="10" font-weight="normal" text-anchor="middle" fill="#5F6B7A">no SSH key pair</text>
+<text x="1650" y="496" font-size="10" font-weight="normal" text-anchor="middle" fill="#5F6B7A">port 22 closed</text>
+<line x1="1620" y1="420" x2="1422" y2="420" stroke="#00A4A6" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+<text x="1521" y="412" font-size="10" font-weight="normal" text-anchor="middle" fill="#232F3E">IAM auth · HTTPS</text>
+<use href="#sns" x="1362.0" y="532.0" width="56" height="56"/>
+<text x="1390" y="606" font-size="12" font-weight="bold" text-anchor="middle" fill="#232F3E">SNS topics</text>
+<text x="1390" y="622" font-size="11" font-weight="normal" text-anchor="middle" fill="#232F3E">web / app notifications</text>
+<text x="1390" y="637" font-size="10" font-weight="normal" text-anchor="middle" fill="#5F6B7A">launch · terminate · failures</text>
+<line x1="1222" y1="560" x2="1358" y2="560" stroke="#E7157B" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+<text x="1290" y="552" font-size="11" font-weight="normal" text-anchor="middle" fill="#232F3E">ASG events</text>
+<use href="#mail" x="1622.0" y="532.0" width="56" height="56"/>
+<text x="1650" y="606" font-size="12" font-weight="bold" text-anchor="middle" fill="#232F3E">Email (Gmail)</text>
+<line x1="1422" y1="560" x2="1618" y2="560" stroke="#E7157B" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+<text x="1520" y="552" font-size="11" font-weight="normal" text-anchor="middle" fill="#232F3E">email</text>
+<rect x="1245" y="690" width="310" height="260" rx="6" fill="#FAFAFA" stroke="#C5CBD3" stroke-width="1.2"/>
+<text x="1260" y="710" font-size="12" font-weight="bold" text-anchor="start" fill="#232F3E">Security groups (inbound)</text>
+<text x="1260" y="729" font-size="11" font-weight="bold" text-anchor="start" fill="#232F3E">external-lb</text>
+<text x="1345" y="729" font-size="11" font-weight="normal" text-anchor="start" fill="#232F3E">TCP 80 from 0.0.0.0/0</text>
+<text x="1260" y="744" font-size="11" font-weight="bold" text-anchor="start" fill="#232F3E">web</text>
+<text x="1345" y="744" font-size="11" font-weight="normal" text-anchor="start" fill="#232F3E">TCP 80 from external-lb</text>
+<text x="1260" y="759" font-size="11" font-weight="bold" text-anchor="start" fill="#232F3E">internal-lb</text>
+<text x="1345" y="759" font-size="11" font-weight="normal" text-anchor="start" fill="#232F3E">TCP 80 from web</text>
+<text x="1260" y="774" font-size="11" font-weight="bold" text-anchor="start" fill="#232F3E">app</text>
+<text x="1345" y="774" font-size="11" font-weight="normal" text-anchor="start" fill="#232F3E">TCP 8080 from internal-lb</text>
+<text x="1260" y="789" font-size="11" font-weight="bold" text-anchor="start" fill="#232F3E">db</text>
+<text x="1345" y="789" font-size="11" font-weight="normal" text-anchor="start" fill="#232F3E">TCP 3306 from app</text>
+<text x="1260" y="818" font-size="12" font-weight="bold" text-anchor="start" fill="#232F3E">Route tables</text>
+<text x="1260" y="836" font-size="11" font-weight="bold" text-anchor="start" fill="#232F3E">web-rt</text>
+<text x="1325" y="836" font-size="11" font-weight="normal" text-anchor="start" fill="#232F3E">local, 0.0.0.0/0 to IGW</text>
+<text x="1260" y="851" font-size="11" font-weight="bold" text-anchor="start" fill="#232F3E">app-rt</text>
+<text x="1325" y="851" font-size="11" font-weight="normal" text-anchor="start" fill="#232F3E">local, 0.0.0.0/0 to NAT</text>
+<text x="1260" y="866" font-size="11" font-weight="bold" text-anchor="start" fill="#232F3E">db-rt</text>
+<text x="1325" y="866" font-size="11" font-weight="normal" text-anchor="start" fill="#232F3E">local only</text>
+<text x="1260" y="890" font-size="12" font-weight="bold" text-anchor="start" fill="#232F3E">Access and IAM</text>
+<text x="1260" y="907" font-size="10" font-weight="normal" text-anchor="start" fill="#232F3E">Session Manager only: no SSH key, port 22 closed</text>
+<text x="1260" y="921" font-size="10" font-weight="normal" text-anchor="start" fill="#232F3E">LabInstanceProfile: S3 read + SSM</text>
+<text x="1260" y="935" font-size="10" font-weight="normal" text-anchor="start" fill="#5F6B7A">Private subnets reach SSM and S3 via NAT</text>
+<circle r="5" fill="#0972D3" stroke="#fff" stroke-width="1.5"><animateMotion dur="6.0s" begin="-0.0s" repeatCount="indefinite" path="M123,190 L320,190 L320,210 L395,210 L395,676 L375,676 L375,772"/></circle>
+<circle r="5" fill="#0972D3" stroke="#fff" stroke-width="1.5"><animateMotion dur="6.0s" begin="-3.0s" repeatCount="indefinite" path="M123,190 L320,190 L320,210 L395,210 L395,676 L375,676 L375,772"/></circle>
+<circle r="5" fill="#0972D3" stroke="#fff" stroke-width="1.5"><animateMotion dur="6.0s" begin="-1.5s" repeatCount="indefinite" path="M123,190 L320,190 L320,210 L895,210 L895,704 L415,704 L415,772"/></circle>
+<circle r="5" fill="#0972D3" stroke="#fff" stroke-width="1.5"><animateMotion dur="6.0s" begin="-4.5s" repeatCount="indefinite" path="M123,190 L320,190 L320,210 L895,210 L895,704 L415,704 L415,772"/></circle>
+<circle r="5" fill="#1D8102" stroke="#fff" stroke-width="1.5"><animateMotion dur="6.0s" begin="-0.72s" repeatCount="indefinite" path="M381,778 L381,682 L401,682 L401,216 L326,216 L326,196 L129,196"/></circle>
+<circle r="5" fill="#1D8102" stroke="#fff" stroke-width="1.5"><animateMotion dur="6.0s" begin="-3.7199999999999998s" repeatCount="indefinite" path="M381,778 L381,682 L401,682 L401,216 L326,216 L326,196 L129,196"/></circle>
+<circle r="5" fill="#1D8102" stroke="#fff" stroke-width="1.5"><animateMotion dur="6.0s" begin="-2.2199999999999998s" repeatCount="indefinite" path="M421,778 L421,710 L901,710 L901,216 L326,216 L326,196 L129,196"/></circle>
+<circle r="5" fill="#1D8102" stroke="#fff" stroke-width="1.5"><animateMotion dur="6.0s" begin="-5.22s" repeatCount="indefinite" path="M421,778 L421,710 L901,710 L901,216 L326,216 L326,196 L129,196"/></circle>
+<circle r="4" fill="#C925D1" stroke="#fff" stroke-width="1.5"><animateMotion dur="3.0s" begin="-0.0s" repeatCount="indefinite" path="M425,788 L865,788"/></circle>
+<circle r="4" fill="#7AA116" stroke="#fff" stroke-width="1.5"><animateMotion dur="2.0s" begin="-0.0s" repeatCount="indefinite" path="M1222,290 L1358,290"/></circle>
+<circle r="4" fill="#E7157B" stroke="#fff" stroke-width="1.5"><animateMotion dur="2.0s" begin="-0.0s" repeatCount="indefinite" path="M1222,560 L1358,560"/></circle>
+<circle r="4" fill="#E7157B" stroke="#fff" stroke-width="1.5"><animateMotion dur="3.0s" begin="-0.0s" repeatCount="indefinite" path="M1422,560 L1618,560"/></circle>
+<circle r="4" fill="#00A4A6" stroke="#fff" stroke-width="1.5"><animateMotion dur="3.0s" begin="-0.0s" repeatCount="indefinite" path="M1620,420 L1422,420"/></circle>
+<circle r="4" fill="#00A4A6" stroke="#fff" stroke-width="1.5"><animateMotion dur="2.0s" begin="-0.0s" repeatCount="indefinite" path="M1358,420 L1226,420"/></circle>
+<circle r="4" fill="#C925D1" stroke="#fff" stroke-width="1.5"><animateMotion dur="3.0s" begin="-1.5s" repeatCount="indefinite" path="M425,788 L865,788"/></circle>
+<circle r="4" fill="#7AA116" stroke="#fff" stroke-width="1.5"><animateMotion dur="2.0s" begin="-1.0s" repeatCount="indefinite" path="M1222,290 L1358,290"/></circle>
+<circle r="4" fill="#E7157B" stroke="#fff" stroke-width="1.5"><animateMotion dur="2.0s" begin="-1.0s" repeatCount="indefinite" path="M1222,560 L1358,560"/></circle>
+<circle r="4" fill="#E7157B" stroke="#fff" stroke-width="1.5"><animateMotion dur="3.0s" begin="-1.5s" repeatCount="indefinite" path="M1422,560 L1618,560"/></circle>
+<circle r="4" fill="#00A4A6" stroke="#fff" stroke-width="1.5"><animateMotion dur="3.0s" begin="-1.5s" repeatCount="indefinite" path="M1620,420 L1422,420"/></circle>
+<circle r="4" fill="#00A4A6" stroke="#fff" stroke-width="1.5"><animateMotion dur="2.0s" begin="-1.0s" repeatCount="indefinite" path="M1358,420 L1226,420"/></circle>
+</g>
+<circle cx="200" cy="1092" r="5" fill="#0972D3" stroke="#fff" stroke-width="1.5"/>
+<text x="212" y="1096" font-size="12" font-weight="normal" text-anchor="start" fill="#232F3E">Request (inbound)</text>
+<circle cx="380" cy="1092" r="5" fill="#1D8102" stroke="#fff" stroke-width="1.5"/>
+<text x="392" y="1096" font-size="12" font-weight="normal" text-anchor="start" fill="#232F3E">Response (outbound)</text>
+<circle cx="570" cy="1092" r="4" fill="#C925D1" stroke="#fff" stroke-width="1.5"/>
+<text x="582" y="1096" font-size="12" font-weight="normal" text-anchor="start" fill="#232F3E">Database replication</text>
+<circle cx="760" cy="1092" r="4" fill="#7AA116" stroke="#fff" stroke-width="1.5"/>
+<text x="772" y="1096" font-size="12" font-weight="normal" text-anchor="start" fill="#232F3E">VPC flow logs</text>
+<circle cx="900" cy="1092" r="4" fill="#E7157B" stroke="#fff" stroke-width="1.5"/>
+<text x="912" y="1096" font-size="12" font-weight="normal" text-anchor="start" fill="#232F3E">Notifications</text>
+<circle cx="1040" cy="1092" r="4" fill="#00A4A6" stroke="#fff" stroke-width="1.5"/>
+<text x="1052" y="1096" font-size="12" font-weight="normal" text-anchor="start" fill="#232F3E">Admin session (SSM)</text>
+<line x1="1230" y1="1092" x2="1270" y2="1092" stroke="#ED7100" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="1280" y="1096" font-size="12" font-weight="normal" text-anchor="start" fill="#232F3E">Auto Scaling group</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTozNWI3NGQzNC1lODlhLTQzN2ItODY0OC1iN2EyY2ExMzU5NzYAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaFJp24McnoBd0k1CTuhETL0AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo2YWIyNzE3Yi1iZWJkLTQ0ZWEtYmM0NC1lYmMyY2M4ZTgwMmJscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNotQOqA6rU3TfOe0el1zXqQQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgggtgyousDOOtMmOrohZJsSjm8QMd24QUtI/Ue0RUrekakZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaPSQCnKBNV0ckXyi687GkskAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYILwPGtJlcxJNte4esjowWoZ5p8140IHR/2UpkdcaB+wBZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GWcjZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjM1Yjc0ZDM0LWU4OWEtNDM3Yi04NjQ4LWI3YTJjYTEzNTk3Ni9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjNmZTVmZTQ4LTFhZGItNGQ1Yy04MWU1LWEwMDZlOGI1MjQxMXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCC2DKi6wM460yY6uiFkmxKObxAx3bhBS0j9R7RFSt6RqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggRKU7BWwlR7zeYfR+Frkvog6dbVa8iIKFCIjx1O4lCHqiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggtGGWhy64uAtiXnhmNyKwaeyLnQsv4Ey8/9n5+OZH2dZ0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQI+qP9dPJaWpjg+e3W671I50THWh3VCBG13B/kTqjP+Qi/58KaBCtE3bRR44AneQ4nfFxDGkKykwQqAp6KjFjM0=</c2pa:manifest></metadata></svg>
